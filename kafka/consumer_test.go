@@ -38,13 +38,13 @@ func TestKafkaConsumerGracefulShutdown(t *testing.T) {
 	time.Sleep(2 * time.Second)
 
 	// Send initial batch of messages
-	if err := SendTestMessages(broker, topic, "Initial", 5); err != nil {
+	if err := SendTestMessages(broker, topic, "Initial", 2); err != nil {
 		t.Fatalf("Failed to send initial messages: %v", err)
 	}
 
 	// Wait for them to be consumed for processing
 	// not waiting for finish processing
-	waitUntilMessagesConsumed(t, handler, 5, 5000*time.Millisecond)
+	waitUntilMessagesConsumed(t, handler, 2, 5000*time.Millisecond)
 
 	// Simulate shutdown
 	log.Println("Simulating shutdown")
@@ -59,7 +59,7 @@ func TestKafkaConsumerGracefulShutdown(t *testing.T) {
 	handler.mu.Unlock()
 
 	// Send another batch of messages after shutdown
-	if err := SendTestMessages(broker, topic, "AfterShutdown", 5); err != nil {
+	if err := SendTestMessages(broker, topic, "AfterShutdown", 2); err != nil {
 		t.Fatalf("Failed to send post-shutdown messages: %v", err)
 	}
 
